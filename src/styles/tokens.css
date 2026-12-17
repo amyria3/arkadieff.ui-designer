@@ -1,0 +1,296 @@
+/*
+ * Farben
+ * 1. Primitive: rohe Farbwerte, nur hier.
+ * 2. Themes: ein Block je Theme. Wer ein Theme anpasst, ändert nur seinen Block.
+ *    data-theme="…" an einem Element gilt für alles darin.
+ */
+
+/* 1. Primitive ------------------------------------------------------------ */
+
+:root {
+  /* Palette */
+  --electric-blue: #002fff;
+  --paper: #e7e5d8;
+  --paper-light: #f5f3ea; /* Schrift auf Dunkel */
+  --white: #ffffff;
+  --black: #000000;
+  --black-90: #171716; /* Text: Schwarz mit 90 % auf Papier, deckend, damit überlappende Buchstaben nicht dunkler werden */
+  --between-graphite-and-blue: #161722;
+  --black-iris: #202331;
+  --tropical-green: #00ffe1;
+
+  /* Regionale Akzente: nur auf Karte und Seite des jeweiligen Projekts */
+  --pale-blue: #dde2ff;
+  --kiez-lime: #f0ffa6;
+  --kiez-ink: #241e25;
+  --kiez-paper: #ebeae2;
+  --kiez-night: #0d0e19;
+  --kiez-honey: #e9d175;
+  --crimson-pink: #ff2c6c;
+  --prussian-blue: #011630;
+  --friends-blue: #0076ff;
+  --night-marine: #070c22;
+  --lavender: #8c7dff;
+  --mint: #00ffe1bf;
+  --moss: #80ffb3;
+  --graphite: #1f1f20;
+  --noise-sky: #ebf3ff;
+  --noise-shade: #aab7ca;
+  --white-90: #ffffffe6;
+}
+
+/*
+ * Maße. Schriftgrößen im CV-Stil: fünf Stufen, abgeleitet aus Figma-Portfolio und Lebensläufen.
+ * Jeder Text auf Splash- und Kontaktseite nutzt eine davon.
+ * Alle Schriftgrößen stehen in rem. Fließende Größen mischen rem und vw und haben Grenzen in rem,
+ * damit sie der Textgröße folgen, die im Browser eingestellt ist.
+ */
+:root {
+  --size-name: calc(0.1rem + 7.4vw);
+  --size-heading: clamp(1.5rem, 0.5rem + 1.75vw, 3rem);
+  --size-lead: clamp(1.125rem, 0.5rem + 1.15vw, 2rem);
+  --size-copy: max(1rem, 0.25rem + 1.22vw); /* Fließtext der Projektseiten */
+  --size-text: 1.0625rem;
+  --size-small: 0.8125rem;
+
+  /* Schriftzüge der Projektkarten */
+  --size-project: clamp(3rem, 0.5rem + 5.45vw, 9rem);
+
+  /* Abstand der untersten Buttons zum Seitenende. Die Punkte am Rand stehen auf derselben Höhe. */
+  --page-end: 4vw;
+  /* Höhe der Kopfzeile auf den Unterseiten */
+  --header-height: 3.2rem;
+
+  /* Deckkraft der Bezeichnungen im Formular */
+  --quiet: 72%;
+
+  /* Ecken: Formularfelder und Karten gerade, Buttons kaum merklich gerundet */
+  --radius: 0;
+  --radius-button: 0.125rem;
+  --radius-button-hover: 0.375rem;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-end: 10vw;
+    --size-name: calc(0.05rem + 8.7vw);
+    --size-project: clamp(2.25rem, 0.5rem + 10vw, 6rem);
+  }
+}
+
+/*
+ * 2. Themes
+ * Zwölf Farbrollen besetzt jedes Theme vollständig. Dazu kommen drei Schriftrollen:
+ * headline (Überschriften), copy (Fließtext), detail (Kleines mit eigenem Charakter).
+ * Ein Theme nennt nur die Schriften, die vom Grundton abweichen.
+ * Wahlweise kommt ein marker dazu: Er hinterlegt Text wie ein Textmarker.
+ */
+
+/* Grundton der Seite: Foto, „More about me“, Fläche hinter den Karten */
+:root,
+[data-theme="night"] {
+  --surface: var(--between-graphite-and-blue);
+  --raised: var(--black-iris);
+  --heading: var(--paper-light);
+  --text: var(--paper-light);
+  --strong: var(--paper-light);
+  --accent: var(--electric-blue);
+  --button: var(--electric-blue);
+  --on-button: var(--paper-light);
+  --button-hover: var(--electric-blue);
+  --on-button-hover: var(--paper-light);
+  --ring: var(--tropical-green);
+  --line: var(--electric-blue);
+  --headline: var(--font-bricolage);
+  --copy: var(--font-montserrat);
+  --detail: var(--font-montserrat);
+}
+
+/* Stil der Lebensläufe: Splash-Seite */
+[data-theme="cv"] {
+  --surface: var(--paper);
+  --raised: var(--white);
+  --heading: var(--black-90);
+  --text: var(--black-90);
+  --strong: var(--black-90);
+  --accent: var(--electric-blue);
+  --button: var(--black);
+  --on-button: var(--paper);
+  --button-hover: var(--electric-blue);
+  --on-button-hover: var(--paper);
+  --ring: var(--electric-blue);
+  --line: var(--electric-blue);
+  --headline: var(--font-title);
+  --copy: var(--font-host-grotesk);
+}
+
+/* Projektkarten */
+[data-theme="card"] {
+  --surface: var(--white);
+  --raised: var(--white);
+  --heading: var(--black-90);
+  --text: var(--black-90);
+  --strong: var(--black-90);
+  --accent: var(--electric-blue);
+  --button: var(--black);
+  --on-button: var(--paper);
+  --button-hover: var(--electric-blue);
+  --on-button-hover: var(--paper);
+  --ring: var(--electric-blue);
+  --line: var(--paper);
+}
+
+[data-theme="kiezcoins"] {
+  --surface: var(--pale-blue);
+  --raised: var(--white);
+  --heading: var(--kiez-ink);
+  --text: var(--kiez-ink);
+  --strong: var(--kiez-ink);
+  --accent: var(--electric-blue);
+  --button: var(--black);
+  --on-button: var(--paper);
+  --button-hover: var(--electric-blue);
+  --on-button-hover: var(--paper);
+  --ring: var(--electric-blue);
+  --line: var(--kiez-ink);
+}
+
+[data-theme="web"] {
+  --surface: var(--black-iris);
+  --raised: var(--black-iris);
+  --heading: var(--crimson-pink);
+  --text: var(--paper-light);
+  --strong: var(--white);
+  --accent: var(--crimson-pink);
+  --button: var(--crimson-pink);
+  --on-button: var(--black);
+  --button-hover: var(--crimson-pink);
+  --on-button-hover: var(--black);
+  --ring: var(--tropical-green);
+  --line: var(--crimson-pink);
+}
+
+/* Projektseite Simone's Friends: weiße Blätter mit blauem Schlagschatten */
+[data-theme="simones-friends"] {
+  --surface: var(--white);
+  --raised: var(--prussian-blue);
+  --heading: var(--friends-blue);
+  --text: var(--prussian-blue);
+  --strong: var(--prussian-blue);
+  --accent: var(--friends-blue);
+  --button: var(--friends-blue);
+  --on-button: var(--white);
+  --button-hover: var(--prussian-blue);
+  --on-button-hover: var(--white);
+  --ring: var(--friends-blue);
+  --line: var(--prussian-blue);
+  --detail: var(--font-darker);
+}
+
+/* Projektseite Soft Landing: Nachthimmel, Lavendel und Mint */
+[data-theme="soft-landing"] {
+  --surface: var(--night-marine);
+  --raised: var(--night-marine);
+  --heading: var(--lavender);
+  --text: var(--white-90);
+  --strong: var(--white);
+  --accent: var(--mint);
+  --button: var(--lavender);
+  --on-button: var(--night-marine);
+  --button-hover: var(--mint);
+  --on-button-hover: var(--night-marine);
+  --ring: var(--mint);
+  --line: var(--lavender);
+  --detail: var(--font-digits);
+}
+
+/* Projektseite CNTRL: schwarz auf weiß, technische Schriften. Grün ist Textmarker, nie Schriftfarbe. */
+[data-theme="cntrl"] {
+  --surface: var(--white);
+  --raised: var(--black);
+  --heading: var(--graphite);
+  --text: var(--graphite);
+  --strong: var(--graphite);
+  --accent: var(--graphite);
+  --button: var(--black);
+  --on-button: var(--white);
+  --button-hover: var(--moss);
+  --on-button-hover: var(--black);
+  --ring: var(--graphite);
+  --line: var(--graphite);
+  --marker: var(--moss);
+  --copy: var(--font-ubuntu);
+  --detail: var(--font-inconsolata);
+}
+
+/* Seite „How I think“ */
+[data-theme="thinking"] {
+  --surface: var(--black-iris);
+  --raised: var(--between-graphite-and-blue);
+  --heading: var(--mint);
+  --text: var(--paper-light);
+  --strong: var(--white);
+  --accent: var(--mint);
+  --button: var(--electric-blue);
+  --on-button: var(--paper-light);
+  --button-hover: var(--electric-blue);
+  --on-button-hover: var(--paper-light);
+  --ring: var(--tropical-green);
+  --line: var(--electric-blue);
+  --detail: var(--font-hand);
+}
+
+/* Projektseite KiezCoins: Grund wie die Karte auf der Startseite, damit sich App und Website mit ihrem Papierton abheben. Dazu Tinte und ein gelber Marker. */
+[data-theme="kiezcoins-app"] {
+  --surface: var(--pale-blue);
+  --raised: var(--white);
+  --heading: var(--kiez-night);
+  --text: var(--kiez-night);
+  --strong: var(--kiez-night);
+  --accent: var(--kiez-night);
+  --button: var(--kiez-night);
+  --on-button: var(--kiez-paper);
+  --button-hover: var(--kiez-honey);
+  --on-button-hover: var(--kiez-night);
+  --ring: var(--kiez-night);
+  --line: var(--kiez-night);
+  --marker: var(--kiez-honey);
+  --headline: var(--font-space-grotesk);
+  --copy: var(--font-space-grotesk);
+}
+
+/* Seite Noise: alles in einer Farbe, die Tasten entstehen nur aus Licht (raised) und Schatten (line). */
+[data-theme="noise"] {
+  --surface: var(--noise-sky);
+  --raised: var(--white);
+  --heading: var(--graphite);
+  --text: var(--graphite);
+  --strong: var(--graphite);
+  --accent: var(--graphite);
+  --button: var(--graphite);
+  --on-button: var(--noise-sky);
+  --button-hover: var(--electric-blue);
+  --on-button-hover: var(--noise-sky);
+  --ring: var(--electric-blue);
+  --line: var(--noise-shade);
+  --headline: var(--font-zen-maru);
+  --copy: var(--font-zen-maru);
+}
+
+/* Projektseite Warehouse: Weiß und Schwarz wie die Karte, Blau nur für das, was sich bewegt oder klicken lässt. */
+[data-theme="warehouse"] {
+  --surface: var(--white);
+  --raised: var(--white);
+  --heading: var(--black-90);
+  --text: var(--black-90);
+  --strong: var(--black-90);
+  --accent: var(--electric-blue);
+  --button: var(--black);
+  --on-button: var(--white);
+  --button-hover: var(--electric-blue);
+  --on-button-hover: var(--white);
+  --ring: var(--electric-blue);
+  --line: var(--black-90);
+  --headline: var(--font-oswald);
+  --copy: var(--font-host-grotesk);
+}

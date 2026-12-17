@@ -1,0 +1,104 @@
+/* Maße von der Webflow-Seite. Die blauen Überschriften waren auf dem dunklen Grund kaum lesbar und sind jetzt hell. */
+
+.content {
+  display: grid;
+  gap: 6vw;
+  padding: 5vw 10vw 8vw;
+  font-size: var(--size-copy);
+  font-weight: 200;
+  line-height: 1.333;
+}
+
+.content h1 {
+  margin-bottom: 5vw;
+  color: var(--heading);
+  font:
+    400 max(1.5rem, 0.5rem + 1.67vw) / 1 var(--headline),
+    sans-serif;
+}
+
+.content h2 {
+  margin-bottom: 0.67em;
+  font-size: max(1.75rem, 0.25rem + 2.72vw);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.content section {
+  scroll-margin-top: 5rem;
+}
+
+.content header p,
+.content section > p {
+  max-width: 70vw;
+}
+
+.content p + p {
+  margin-top: 1.333em;
+}
+
+.content strong {
+  color: var(--strong);
+  font-weight: 500;
+}
+
+.contents {
+  margin: 2.5vw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents li + li {
+  margin-top: 1em;
+}
+
+.contents a {
+  font-weight: 300;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contents a:hover {
+  color: var(--accent);
+}
+
+.flows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  margin-top: 5vw;
+}
+
+.thanks {
+  color: var(--accent);
+  font:
+    400 max(3rem, 4.5vw) / 1 var(--detail),
+    cursive;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .content {
+    gap: 4rem;
+    padding: 2.5rem 5vw 4rem;
+  }
+
+  .content h1 {
+    margin-bottom: 2rem;
+  }
+
+  .content header p,
+  .content section > p {
+    max-width: none;
+  }
+
+  .contents {
+    margin-top: 1.5rem;
+  }
+
+  .flows {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    margin-top: 3rem;
+  }
+}

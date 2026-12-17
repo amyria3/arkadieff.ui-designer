@@ -1,0 +1,105 @@
+.photo {
+  position: fixed;
+  top: 3rem;
+  left: 40%;
+  z-index: 96;
+  width: 20%;
+  margin-top: 5vw;
+}
+
+.window {
+  height: 30vw;
+}
+
+.bubble {
+  position: fixed;
+  top: calc(3rem + 4vw);
+  left: 57.5%;
+  z-index: 96;
+  width: 11vw;
+}
+
+.bubble span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-bottom: 16%;
+  aspect-ratio: 120 / 104;
+  color: var(--strong);
+  font:
+    400 calc(var(--size-name) * 0.65) / 1 var(--font-hand),
+    cursive;
+  opacity: 0;
+  transform: scale(0.4) rotate(-14deg);
+  transform-origin: 8% 92%;
+  transition:
+    opacity 0.15s,
+    transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.bubble svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.scene[data-greeting] .bubble span {
+  opacity: 1;
+  transform: none;
+}
+
+/* Trickfilm: wenige harte Posen, gut vier Sekunden bei jedem Auftauchen, danach steht das Bild still */
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-greeting] .photo {
+    animation: jerk 0.9s step-end 5;
+  }
+
+  .scene[data-greeting] .bubble svg {
+    animation: jerk 0.9s step-end 0.45s 5;
+  }
+}
+
+@keyframes jerk {
+  0%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: translate(0.25vw, -0.2vw) rotate(1.3deg);
+  }
+  36% {
+    transform: translate(-0.2vw, 0.1vw) rotate(-0.9deg);
+  }
+  54% {
+    transform: translate(0.1vw, 0.2vw) rotate(0.6deg);
+  }
+  76% {
+    transform: translate(-0.25vw, -0.15vw) rotate(-1.4deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .photo {
+    left: 22%;
+    width: 56%;
+    margin-top: 8vw;
+  }
+
+  .window {
+    height: 84vw;
+  }
+
+  .bubble {
+    top: calc(3rem + 6vw);
+    left: 70%;
+    width: 25vw;
+  }
+
+  .bubble span {
+    font-size: calc(var(--size-name) * 1);
+  }
+}

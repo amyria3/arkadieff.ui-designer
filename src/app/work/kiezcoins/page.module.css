@@ -1,0 +1,133 @@
+.introduction {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  padding: clamp(2.5rem, 5vw, 5rem) 5vw;
+}
+
+.text {
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+.text h1 img {
+  width: min(100%, 26rem);
+}
+
+.lead {
+  margin-block: 1.25rem 1.5rem;
+  font-size: var(--size-lead);
+  line-height: 1.3;
+}
+
+/* Gelber Marker wie auf kiezcoins.de: nur unter der unteren Hälfte der Schrift */
+.lead mark {
+  background: linear-gradient(
+    transparent 58%,
+    var(--marker) 58% 92%,
+    transparent 92%
+  );
+  color: inherit;
+}
+
+.text dl {
+  margin-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.text dl > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 20%, transparent);
+}
+
+.text dt {
+  font-weight: 300;
+}
+
+.text dd {
+  margin: 0;
+}
+
+.part {
+  /* Zwei Spalten, sobald jede 12rem breit sein kann */
+  columns: 2 12rem;
+  column-gap: 1.5rem;
+}
+
+.part li {
+  break-inside: avoid;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+}
+
+/* Das zweite Telefon steht etwas tiefer, damit die beiden nicht wie ein Block wirken. */
+.phones img:last-child {
+  margin-top: 12%;
+}
+
+.looks {
+  padding: 0 5vw clamp(3rem, 6vw, 6rem);
+}
+
+.looks h2 {
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+  font-size: var(--size-heading);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.looks ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.looks p {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.website {
+  display: block;
+  margin: 0 5vw clamp(3rem, 6vw, 6rem);
+}
+
+.website img {
+  width: 100%;
+}
+
+@media (max-width: 899px) {
+  .introduction {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .phones,
+  .looks ul {
+    gap: 4vw;
+  }
+}
+
+@media (max-width: 559px) {
+  .looks p {
+    margin-top: 0.5rem;
+    font-size: var(--size-small);
+  }
+}

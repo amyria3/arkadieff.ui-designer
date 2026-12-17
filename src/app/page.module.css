@@ -1,0 +1,452 @@
+/* Maße aus der Webflow-Seite: Abstände und Karten in vw, Texte in rem. */
+
+/* Splash-Seite ------------------------------------------------------------ */
+
+/* Beim Scrollen hält die Splash-Seite kurz an, solange der Name nach oben steigt. */
+/* --spill: So weit reichen die Punkte auf den Grund des nächsten Abschnitts, knapp bis vor die Karten. */
+.track {
+  --spill: 4vw;
+
+  position: relative;
+  z-index: 99;
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track::after {
+    content: "";
+    display: block;
+    height: 60svh;
+  }
+}
+
+.splash {
+  position: sticky;
+  top: var(--stop, 0);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--surface);
+  color: var(--strong);
+  font:
+    400 var(--size-lead)/1.3 var(--font-host-grotesk),
+    sans-serif;
+}
+
+/* Kopfzeile wie auf den Folien */
+.bar {
+  margin-inline: 5vw;
+}
+
+.idea {
+  min-height: 12rem;
+  font-size: var(--size-heading);
+  line-height: 1.2;
+}
+
+.introduction {
+  position: relative;
+  transform: translateY(var(--rise, 0));
+}
+
+.splash h1 {
+  margin: 0 0 0.1em -0.035em;
+  color: var(--heading);
+  font:
+    700 var(--size-name) / 1.04 var(--font-title),
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Der Name bleibt zusammen und steht auf jeder Breite in der zweiten Zeile. */
+.name {
+  display: block;
+  white-space: nowrap;
+}
+
+.idea span {
+  display: inline-block;
+}
+
+/* Bleibt immer einzeilig */
+.role {
+  font-size: min(var(--size-heading), 0.1rem + 5.6vw);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: max(2.6vw, 1.75rem);
+  transform: translateY(var(--follow, 0));
+}
+
+/* Reiner Text: Mit Fläche und Trennlinien sahen die Zeilen aus wie Buttons. */
+.strengths {
+  padding-top: 0.8em;
+  line-height: 1.75;
+}
+
+/* Die Stichpunkte erscheinen erst beim Scrollen direkt unter dem Namen (splash-motion.ts). */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* Platz für vier Stichpunkte: So weit kann der Name mindestens steigen. */
+  .idea {
+    min-height: max(17vw, calc(var(--size-lead) * 8 + 4rem));
+  }
+
+  .strengths {
+    position: absolute;
+    top: 100%;
+  }
+
+  .strengths li {
+    opacity: 0;
+  }
+}
+
+/* Rückkehr von einer anderen Seite: kurz und ohne Bewegung, die Arbeiten folgen direkt (visit.ts). */
+.track:has([data-returning])::after {
+  display: none;
+}
+
+.splash[data-returning] {
+  position: static;
+  min-height: 0;
+}
+
+.splash[data-returning] .idea {
+  display: none;
+}
+
+.splash[data-returning] .strengths {
+  position: static;
+}
+
+.splash[data-returning] .strengths li {
+  opacity: 1;
+}
+
+/* Projektkarten ----------------------------------------------------------- */
+
+.work {
+  position: relative;
+  z-index: 97;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 5vw;
+  background: var(--surface);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  width: 44vw;
+  height: 24vw;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+a.card {
+  box-shadow: 0 0 0 -11px var(--electric-blue);
+  transition:
+    transform 0.35s ease-out,
+    box-shadow 0.35s ease-out;
+}
+
+a.card:hover {
+  box-shadow: 18px 18px 0 -11px var(--electric-blue);
+  transform: scale(1.02);
+}
+
+.clipped {
+  overflow: hidden;
+}
+
+/* Das Bild ragt über die Karte hinaus und liegt über der nächsten. */
+.raised {
+  z-index: 1;
+}
+
+.cardText {
+  position: relative;
+  z-index: 1;
+  padding: 2.2vw;
+}
+
+.type {
+  opacity: 0.5;
+  font-size: clamp(0.6875rem, 0.25rem + 0.72vw, 1.25rem);
+  font-weight: 500;
+  line-height: var(--row, 1.2rem);
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  line-height: var(--row, 1.2rem);
+}
+
+.title {
+  color: var(--heading);
+  font:
+    500 var(--size-project)/1 var(--font-oswald),
+    sans-serif;
+  letter-spacing: 0.05em;
+}
+
+/* CNTRL: größerer Schriftzug */
+.cntrl .title {
+  font-size: calc(var(--size-project) * 1.17);
+}
+
+/* Gemischte Schreibweise ohne Sperrung */
+.tight {
+  letter-spacing: 0;
+}
+
+.light {
+  font-weight: 300;
+}
+
+.simones {
+  position: absolute;
+  top: 0;
+  right: -3.4vw;
+  width: 28vw;
+  transform: rotate(22deg);
+}
+
+.softLanding {
+  width: 16vw;
+  height: 100%;
+  margin-right: 3vw;
+  object-fit: cover;
+  object-position: 45% 50%;
+}
+
+/* Gelber Kreis aus dem Logo, vom Kartenrand angeschnitten */
+.kiezcoins {
+  --radius-circle: 13vw;
+
+  background: radial-gradient(
+      circle at 20% 100%,
+      var(--kiez-lime) var(--radius-circle),
+      transparent calc(var(--radius-circle) + 1px)
+    )
+    var(--surface);
+}
+
+/* Aufgaben unten links, bei KiezCoins im gelben Kreis */
+.card .tasks {
+  --row: clamp(1rem, 1.3vw, 1.2rem);
+
+  position: absolute;
+  bottom: 1.4vw;
+  left: 2.2vw;
+}
+
+.wordmark {
+  width: 25vw;
+  margin: 0.8vw 0 0 -0.4vw;
+}
+
+/* Füllt den Platz unter dem Schriftzug, berührt ihn nie und endet mit der Karte */
+.start {
+  position: absolute;
+  right: 15.8vw;
+  bottom: 0;
+  width: 12vw;
+  height: calc(14.2vw - 2.4rem);
+  border-radius: 1.3vw 1.3vw 0 0;
+  object-fit: cover;
+  object-position: top;
+}
+
+.phone {
+  position: absolute;
+  top: 2.2vw;
+  right: 2.2vw;
+  width: 12.4vw;
+  filter: drop-shadow(0 1vw 1.2vw rgb(22 23 34 / 0.35));
+}
+
+.web {
+  color: var(--heading);
+  font:
+    italic 700 calc(var(--size-project) * 0.83) / 1.2 var(--font-montserrat),
+    sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.web span {
+  display: block;
+  font:
+    normal 700 calc(var(--size-project) * 1.67) / 0.6 var(--font-bricolage),
+    sans-serif;
+}
+
+/* „More about me“ -------------------------------------------------------- */
+
+.about {
+  position: relative;
+  z-index: 98;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem 2.5rem;
+  padding: 5vw 5vw var(--page-end);
+  background: linear-gradient(var(--surface), var(--raised));
+}
+
+.about > div:not(:last-child) {
+  margin-bottom: 1vw;
+}
+
+.about h2 {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  color: var(--heading);
+  font:
+    600 1.8rem/2rem var(--font-darker),
+    sans-serif;
+}
+
+.about h3 {
+  margin-bottom: 2vw;
+  color: var(--heading);
+  font:
+    500 1.2rem/1 var(--font-bricolage),
+    sans-serif;
+}
+
+.about p {
+  margin-bottom: 2vw;
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+}
+
+/* Handy ------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .start {
+    right: 15.2vw;
+    width: 9.8vw;
+  }
+}
+
+@media (max-width: 767px) {
+  .track {
+    --spill: 8vw;
+  }
+
+  .idea {
+    min-height: 78vw;
+  }
+
+  .splash h1 {
+    margin-bottom: 2vw;
+  }
+
+  .actions {
+    padding-top: 8vw;
+  }
+
+  .work {
+    grid-template-columns: 1fr;
+    gap: 5vw;
+    padding-block: 10vw;
+  }
+
+  .card {
+    width: auto;
+    height: 50vw;
+  }
+
+  .cardText {
+    padding: 4.5vw;
+  }
+
+  .title {
+    margin-top: 1vw;
+  }
+
+  .simones {
+    right: -7vw;
+    width: 56vw;
+  }
+
+  .softLanding {
+    width: 33vw;
+    margin-right: 2vw;
+  }
+
+  .kiezcoins {
+    --radius-circle: 26vw;
+  }
+
+  .card .tasks {
+    bottom: 3vw;
+    left: 4.5vw;
+  }
+
+  .wordmark {
+    width: 50vw;
+    margin: 2.5vw 0 0 -0.8vw;
+  }
+
+  .start {
+    right: 29.5vw;
+    width: 20vw;
+    height: calc(30vw - 2.4rem);
+    border-radius: 2.6vw 2.6vw 0 0;
+  }
+
+  .phone {
+    top: 4vw;
+    right: 4.5vw;
+    width: 24vw;
+  }
+
+  .web {
+    line-height: 1.1;
+  }
+
+  .web span {
+    line-height: 0.85;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    padding-block: 12vw;
+  }
+
+  .about h3,
+  .about p {
+    margin-bottom: 4vw;
+  }
+}
+
+/* Sehr schmal oder stark vergrößert: Text bricht vor dem Handy um, das zweite Bild entfällt */
+@media (max-width: 359px) {
+  .kiezcoins {
+    height: 64vw;
+  }
+
+  .kiezcoins .subtitle {
+    max-width: 52vw;
+  }
+
+  .start {
+    display: none;
+  }
+}
+
+/* Der Leitsatz bleibt auch auf kleinen Handys zweizeilig */
+@media (max-width: 479px) {
+  .idea {
+    font-size: var(--size-lead);
+  }
+}

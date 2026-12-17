@@ -1,0 +1,117 @@
+/* Aufbau von der Webflow-Seite. Der linke Rand ist derselbe wie auf allen Seiten. */
+
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 20vw 1fr;
+  gap: 3vw 2.5vw;
+  align-items: start;
+  padding: 6vw 5vw 0;
+  font-size: var(--size-copy);
+  font-weight: 200;
+  line-height: 1.333;
+}
+
+.project:last-child {
+  padding-bottom: 8vw;
+}
+
+.project h2 {
+  grid-column: 1 / -1;
+  color: var(--heading);
+  font-size: max(2.25rem, 5vw);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.project p + p {
+  margin-top: 1.333em;
+}
+
+.project a:hover {
+  color: var(--accent);
+}
+
+.project p a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.company > div {
+  aspect-ratio: 16 / 9;
+  background: var(--black);
+}
+
+.company img {
+  width: 34%;
+  margin: 3% auto 0;
+  opacity: 0.35;
+}
+
+/* Drei Ansichten, die sich versetzt überlappen */
+.artist img {
+  position: relative;
+  width: 100%;
+}
+
+.artist img:nth-child(2) {
+  left: -4vw;
+  margin-top: -10vw;
+}
+
+.artist img:nth-child(3) {
+  left: -16vw;
+  margin-top: -3vw;
+}
+
+.stacked {
+  grid-template-columns: 1fr;
+}
+
+.stacked > div {
+  max-width: 70vw;
+}
+
+.stacked > a,
+.stacked > img {
+  justify-self: end;
+  width: 80vw;
+}
+
+@media (max-width: 767px) {
+  .project {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 3.5rem;
+  }
+
+  .project:last-child {
+    padding-bottom: 4rem;
+  }
+
+  .company > div {
+    aspect-ratio: 4 / 3;
+  }
+
+  .artist img:nth-child(2),
+  .artist img:nth-child(3) {
+    left: 0;
+    margin-top: 1rem;
+  }
+
+  .stacked > div {
+    max-width: none;
+  }
+
+  .stacked > a,
+  .stacked > img {
+    width: 100%;
+  }
+}

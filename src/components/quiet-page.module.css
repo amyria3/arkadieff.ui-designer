@@ -1,0 +1,17 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0 5vw var(--page-end);
+  background: var(--surface);
+  color: var(--text);
+  font:
+    400 var(--size-text) / 1.45 var(--copy),
+    sans-serif;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}

@@ -1,0 +1,37 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  padding-inline: 5vw;
+  background: var(--surface);
+  color: var(--strong);
+}
+
+.nav > div {
+  border: 0;
+}
+
+/* Die Linie liegt unter der Kopfzeile statt in ihr: Ein Titelfoto mit demselben z-index deckt sie zu. */
+.line {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 99;
+  height: 1px;
+  margin: 0 5vw -1px;
+  background: var(--line);
+}
+
+.page {
+  display: none;
+}
+
+@media (max-width: 819px) {
+  .project {
+    display: none;
+  }
+
+  .page {
+    display: inline;
+  }
+}

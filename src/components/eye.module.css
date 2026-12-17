@@ -1,0 +1,49 @@
+/* eye-motion.ts setzt Größe, Ort und Sichtbarkeit. */
+.eye {
+  position: absolute;
+  top: 0;
+  left: 0;
+  fill: var(--strong);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.asleep {
+  display: block;
+  fill: var(--strong);
+}
+
+/* Mit dem Finger lässt sich über das Auge hinweg scrollen, verschoben wird es mit der Maus. */
+.handle {
+  fill: transparent;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+/* Rückkehr von einer anderen Seite: Das Auge schläft neben den Stichpunkten. Vom Lid bleibt die untere Linie. */
+[data-returning] .eye {
+  top: auto;
+  right: 5vw;
+  bottom: calc(var(--page-end) + 3.15rem + max(2.6vw, 1.75rem));
+  left: auto;
+  width: min(21vw, 14rem);
+  visibility: visible;
+}
+
+:is([data-returning] .eye, .asleep)
+  :is([data-lid], [data-iris], [data-pupil], [data-handle]) {
+  display: none;
+}
+
+/* Auf dem Handy reicht die letzte Zeile bis an den Rand, deshalb liegt das Auge neben den kürzeren Zeilen darüber.
+   Unter 350 px stehen die Buttons untereinander, dann ist neben ihnen Platz. */
+@media (min-width: 350px) and (max-width: 767px) {
+  [data-returning] .eye {
+    bottom: calc(var(--page-end) + 3.15rem + 8vw + 3.4rem);
+  }
+}

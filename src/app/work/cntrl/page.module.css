@@ -1,0 +1,77 @@
+/* Maße von der Webflow-Seite, bei 1440 px Breite nachgemessen */
+
+.title {
+  padding: 5vw 14vw 8vw;
+}
+
+.title h1 {
+  width: fit-content;
+  margin: 0 0 2vw -0.12em;
+  padding: 0.02em 0.12em 0.06em;
+  background: var(--marker);
+  color: var(--heading);
+  font:
+    400 max(3.5rem, 9vw) / 1 var(--headline),
+    sans-serif;
+}
+
+.title p {
+  max-width: 24em;
+  font-size: max(1.125rem, 0.25rem + 1.72vw);
+  line-height: 1.25;
+}
+
+.images {
+  background: var(--raised);
+}
+
+.images img {
+  width: 100%;
+}
+
+.principles {
+  padding: 8vw 14vw 8vw 25vw;
+  font-size: max(1rem, 0.25rem + 1.52vw);
+  line-height: 1.28;
+}
+
+.principles h2 {
+  color: var(--heading);
+  font:
+    700 max(1.75rem, 0.25rem + 3.22vw) / 1 var(--detail),
+    monospace;
+}
+
+.subtitle {
+  margin-top: 1.1vw;
+  font-family: var(--headline), sans-serif;
+}
+
+.principles section {
+  margin-top: max(2.5rem, 4vw);
+}
+
+.principles h3 {
+  width: fit-content;
+  margin: 0 0 max(0.75rem, 1vw) -0.35em;
+  padding: 0.1em 0.35em;
+  background: var(--marker);
+  color: var(--heading);
+  font:
+    700 1em / 1.2 var(--detail),
+    monospace;
+}
+
+@media (max-width: 767px) {
+  .title {
+    padding: 2.5rem 5vw 3rem;
+  }
+
+  .principles {
+    padding: 4rem 5vw;
+  }
+
+  .principles section {
+    max-width: 60ch;
+  }
+}

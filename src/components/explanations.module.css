@@ -1,0 +1,25 @@
+.list {
+  display: grid;
+  gap: 2.1rem;
+}
+
+.list section {
+  display: grid;
+  grid-template-columns: 1.5fr 2.5fr;
+  gap: 0.75rem 2.1vw;
+  scroll-margin-top: 5rem;
+}
+
+.list p + p {
+  margin-top: 1.333em;
+}
+
+@media (max-width: 767px) {
+  .list {
+    gap: 2.5rem;
+  }
+
+  .list section {
+    grid-template-columns: 1fr;
+  }
+}

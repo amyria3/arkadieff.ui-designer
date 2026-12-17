@@ -1,0 +1,40 @@
+/* Maße von der Webflow-Seite, bei 1440 px Breite nachgemessen */
+
+.keys {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 17.3vw);
+  gap: 6.7vw;
+  place-content: center;
+  padding-block: 4rem;
+}
+
+.closing {
+  align-self: flex-end;
+  width: 35vw;
+  font-size: max(1.0625rem, 0.5rem + 0.95vw);
+  line-height: 1.33;
+}
+
+/* Die Überschrift steht schon in der Kopfzeile, hier ist sie nur für Screenreader. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Im Hochformat liegen die Tasten untereinander. */
+@media (max-width: 699px) and (orientation: portrait) {
+  .keys {
+    grid-template-columns: min(42vw, 19svh);
+    gap: 6svh;
+    padding-block: 2.5rem;
+  }
+
+  .closing {
+    align-self: flex-start;
+    width: auto;
+  }
+}

@@ -1,0 +1,40 @@
+.screens {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1vw 1.8vw;
+}
+
+/* Beschriftungen einer Reihe sind gleich hoch, die Bilder stehen auf einer Linie. */
+.screens figure {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  margin: 0;
+}
+
+.screens figure:not(:has(figcaption)) {
+  display: block;
+  grid-row: auto;
+}
+
+.screens figcaption {
+  font:
+    600 max(1.125rem, 0.4rem + 0.9vw) / 1.1 var(--detail),
+    sans-serif;
+}
+
+.screens img {
+  width: 100%;
+  border-radius: 0.5vw;
+}
+
+@media (max-width: 767px) {
+  .screens {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4vw;
+  }
+
+  .screens img {
+    border-radius: 1.5vw;
+  }
+}

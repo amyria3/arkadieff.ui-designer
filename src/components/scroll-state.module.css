@@ -1,0 +1,51 @@
+.nav {
+  --shown: 0;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 101;
+  opacity: var(--shown);
+  filter: blur(calc((1 - var(--shown)) * 5px));
+}
+
+.dots {
+  position: fixed;
+  /* Der unterste Punkt schließt mit der Unterkante der Buttons ab, um ihn herum sind 0.5vw Luft. */
+  bottom: calc(var(--page-end) - 0.5vw);
+  left: 0;
+  z-index: 100;
+  width: 2vw;
+}
+
+.dots svg {
+  display: block;
+  width: 0.6vw;
+  height: 2vw;
+  margin: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--black-90);
+  stroke-width: 7;
+  transition:
+    width 0.25s,
+    stroke 0.3s;
+}
+
+.dots svg[data-on-dark] {
+  stroke: var(--tropical-green);
+}
+
+/* Am Seitenende blendet das Cyan langsam in die Schriftfarbe über. */
+.dots[data-end] svg {
+  stroke: var(--paper-light);
+  transition-duration: 0.25s, 1.2s;
+}
+
+.dots svg[data-active] {
+  width: 1.1vw;
+}
+
+@media (max-width: 767px) {
+  .dots {
+    display: none;
+  }
+}

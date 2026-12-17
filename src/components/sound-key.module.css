@@ -1,0 +1,60 @@
+.place {
+  position: relative;
+}
+
+.key {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 14%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* Die Filter stehen in sound-shadows.tsx. */
+.shape {
+  fill: var(--surface);
+  filter: url("#sound-raised");
+}
+
+@media (hover: hover) {
+  .key:hover .shape {
+    filter: url("#sound-lifted");
+  }
+}
+
+.key[aria-pressed="true"] .shape {
+  filter: url("#sound-pressed");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .key {
+    transition: transform 0.25s;
+  }
+
+  @media (hover: hover) {
+    .key:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  .key[aria-pressed="true"] {
+    transform: none;
+  }
+}
+
+.status {
+  position: absolute;
+  top: calc(100% + 1.5rem);
+  width: 100%;
+  font-size: var(--size-small);
+  text-align: center;
+}

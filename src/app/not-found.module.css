@@ -1,0 +1,29 @@
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 3rem;
+}
+
+.content svg {
+  width: clamp(9rem, 19vw, 18rem);
+  margin-left: -0.5rem;
+}
+
+/* Gleiche Schrift wie der Name auf der Splash-Seite */
+.content h1 {
+  margin: 1.5rem 0 1rem -0.035em;
+  color: var(--heading);
+  font:
+    700 calc(var(--size-name) * 0.7) / 1.04 var(--headline),
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.content p {
+  margin-bottom: 2rem;
+  text-wrap: balance;
+  font-size: var(--size-lead);
+}

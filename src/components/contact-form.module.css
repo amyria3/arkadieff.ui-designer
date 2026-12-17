@@ -1,0 +1,82 @@
+/* Ein Abstand zwischen allen Reihen, gleich breite Spalten. Felder und Bezeichnungen bleiben leise. */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* Eine Schriftfamilie: Titel und Bezeichnung unterscheiden sich nur in Größe und Stärke */
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* Bezeichnungen und Hinweis treten hinter Titel und Eingabe zurück. */
+.field label,
+.actions p {
+  color: color-mix(in srgb, var(--strong) var(--quiet), transparent);
+  font-size: var(--size-small);
+  line-height: 1.2;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--strong) 55%, transparent);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--strong);
+  font: inherit;
+  font-size: 1rem; /* Darunter zoomt das iPhone beim Antippen hinein. */
+  line-height: 1.45;
+}
+
+.field textarea {
+  display: block;
+  resize: vertical;
+}
+
+.field :is(input, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.actions p button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.actions .status {
+  flex-basis: 100%;
+  color: var(--strong);
+}
+
+.status:empty {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .form {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+}

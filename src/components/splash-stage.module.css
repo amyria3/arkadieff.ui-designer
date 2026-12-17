@@ -1,0 +1,28 @@
+.stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  overflow-x: clip;
+}
+
+.content {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  padding: max(1.6rem, 2.2vw) 5vw var(--page-end);
+  color: var(--strong);
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% + var(--spill, 0px));
+  color: var(--accent);
+  pointer-events: none;
+}
+
+/* Rückkehr von einer anderen Seite: nur der Inhalt, keine Punkte */
+[data-returning] .dots {
+  display: none;
+}

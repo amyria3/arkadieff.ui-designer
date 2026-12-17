@@ -1,0 +1,20 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+}
+
+/* Der Strich ist so dünn wie die Buchstaben daneben, sonst wirkt er dunkler als der Text. */
+.list li::before {
+  content: "";
+  flex: none;
+  width: 0.8em;
+  height: max(1px, 0.07em);
+  background: currentcolor;
+}

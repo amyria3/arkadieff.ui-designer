@@ -1,0 +1,39 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 1.6rem;
+  min-height: 3rem;
+  padding: 0.25rem 1.6rem;
+  background: var(--surface);
+}
+
+.nav a {
+  padding: 0.75rem 1.25rem;
+  border-radius: 15% 23% 30% 25%;
+  color: var(--heading);
+  /* Folgt dem Original auf großen Bildschirmen und bleibt auf kleinen gleich groß */
+  font-size: clamp(0.6875rem, 0.25rem + 0.525vw, 0.9375rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.nav a:hover {
+  background: var(--accent);
+  color: var(--strong);
+}
+
+@media (max-width: 767px) {
+  .nav {
+    justify-content: center;
+    gap: 0;
+    padding-inline: 0.5rem;
+  }
+
+  .nav a {
+    padding: 0.4rem 0.75rem;
+  }
+}

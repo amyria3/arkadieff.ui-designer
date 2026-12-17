@@ -1,0 +1,54 @@
+.box {
+  fill: var(--strong);
+}
+
+.path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+}
+
+.last {
+  fill: var(--accent);
+}
+
+/* Einmal beim Öffnen: erst den Gang entlang, dann ins Fach. Maße aus shelf.tsx: 432 nach rechts, 96 nach oben. */
+@media (prefers-reduced-motion: no-preference) {
+  .last {
+    animation: drive 2.4s 0.5s ease-in-out backwards;
+  }
+
+  .path {
+    animation: draw 2.4s 0.5s ease-in-out backwards;
+  }
+}
+
+@keyframes drive {
+  0% {
+    transform: translate(-432px, 96px);
+  }
+
+  70% {
+    transform: translate(0, 96px);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+/* Die Linie endet immer in der Mitte der Kiste: 30, 462 und 558 Einheiten lang. */
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 0.946;
+  }
+
+  70% {
+    stroke-dashoffset: 0.172;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}

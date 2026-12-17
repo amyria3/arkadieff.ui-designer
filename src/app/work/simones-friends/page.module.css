@@ -1,0 +1,239 @@
+/* Maße von der Webflow-Seite, bei 1440 px Breite nachgemessen */
+
+.content {
+  --shadow: 12px;
+
+  overflow-x: clip;
+  font-size: var(--size-copy);
+  font-weight: 300;
+  line-height: 1.333;
+}
+
+.content strong {
+  font-weight: 500;
+}
+
+.content h2 {
+  margin-bottom: 1.35em;
+  color: var(--heading);
+  font:
+    400 max(1.5rem, 0.5rem + 1.67vw) / 1 var(--headline),
+    sans-serif;
+}
+
+/* Titel: Das Telefon liegt auf der Kante zwischen weißem Blatt und dunkler Fläche. */
+.splash {
+  position: relative;
+  min-height: 75vw;
+  padding-left: 30vw;
+  background: var(--surface);
+  box-shadow: 0 var(--shadow) 0 0 var(--accent);
+}
+
+.phone {
+  position: absolute;
+  z-index: 1;
+  top: 5vw;
+  left: 0;
+  width: 39vw;
+  transform: rotate(-3deg);
+}
+
+.introduction {
+  display: grid;
+  justify-items: start;
+  gap: 2vw;
+  min-height: 75vw;
+  padding: 7.2vw 5vw 4.5vw 10vw;
+  align-content: start;
+  background: var(--raised);
+  color: var(--white);
+}
+
+.introduction h1 {
+  color: var(--heading);
+  font:
+    400 clamp(2.5rem, 5vw, 6.5rem) / 1 var(--headline),
+    sans-serif;
+}
+
+.subtitle {
+  margin: -1.3vw 0 1.6vw;
+  font:
+    300 max(1.25rem, 0.25rem + 2.12vw) / 1.2 var(--headline),
+    sans-serif;
+}
+
+.note {
+  margin: 0;
+  padding: 3vw;
+  width: 41vw;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow) var(--shadow) 0 0 var(--accent);
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.6;
+  list-style: none;
+}
+
+.shifted {
+  width: 39vw;
+  margin-left: 2vw;
+  padding: 2vw;
+}
+
+ol.note {
+  width: auto;
+  min-width: 36vw;
+}
+
+.note li + li {
+  margin-top: 0.4em;
+}
+
+.note a {
+  color: var(--accent);
+}
+
+.note a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Ein Blatt: dünner Rand, harter blauer Schatten */
+.sheet {
+  margin: 5vw;
+  padding: 5vw;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow) var(--shadow) 0 0 var(--accent);
+  scroll-margin-top: 4rem;
+}
+
+.idea {
+  padding: 12vw 15vw 10vw;
+}
+
+.idea h2 {
+  margin-bottom: 4vw;
+}
+
+.idea h3 {
+  font:
+    600 max(1.125rem, 0.4rem + 0.9vw) / 1.05 var(--detail),
+    sans-serif;
+}
+
+.research p + p {
+  margin-top: 1.333em;
+}
+
+.board {
+  margin-top: 2vw;
+  border: 1px solid var(--line);
+}
+
+.board > div {
+  min-height: max(16rem, 20vw);
+}
+
+.board > div:has(iframe) {
+  min-height: max(22rem, 41.6vw);
+}
+
+.wide {
+  margin-inline: 2.5vw;
+  padding: 2.5vw;
+}
+
+.progress {
+  background: var(--raised);
+  color: var(--white);
+  font-weight: 200;
+}
+
+.progress h2 {
+  color: var(--white);
+}
+
+.progress p {
+  margin-bottom: 2vw;
+}
+
+.open {
+  padding: 2.5vw 5vw;
+  scroll-margin-top: 4rem;
+}
+
+.open p {
+  margin-bottom: 4vw;
+}
+
+.prototype > div {
+  min-height: max(34rem, 62vw);
+  background: var(--black);
+}
+
+.prototype img {
+  justify-self: center;
+  align-self: center;
+  width: max(15rem, 25vw);
+  border: 0.5rem solid var(--prussian-blue);
+  border-radius: 2.5rem;
+  opacity: 0.35;
+}
+
+@media (max-width: 767px) {
+  .content {
+    --shadow: 8px;
+  }
+
+  .splash {
+    padding-left: 0;
+  }
+
+  .phone {
+    position: relative;
+    top: 0;
+    width: 74vw;
+    margin: 2rem auto -29vw;
+  }
+
+  .introduction {
+    gap: 1.5rem;
+    padding: 16vw 5vw 3rem;
+  }
+
+  .subtitle {
+    margin: -0.75rem 0 0.5rem;
+  }
+
+  .note,
+  ol.note {
+    width: calc(100% - 1.5rem);
+    padding: 1.25rem;
+  }
+
+  .shifted {
+    margin-left: 1.5rem;
+  }
+
+  .sheet {
+    margin: 3rem calc(5vw + var(--shadow)) 3rem 5vw;
+    padding: 2rem 1.25rem;
+  }
+
+  .idea h2 {
+    margin-bottom: 1.75rem;
+  }
+
+  .open {
+    padding-block: 1.5rem;
+  }
+
+  .progress p,
+  .open p {
+    margin-bottom: 1.5rem;
+  }
+}
