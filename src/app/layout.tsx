@@ -116,6 +116,8 @@ export const metadata: Metadata = {
   description: site.description,
   /** Jede Seite nennt ihre eigene Adresse als die gültige, auch wenn sie über vercel.app aufgerufen wird. */
   alternates: { canonical: "./" },
+  /** Bestätigung für die Google Search Console (Konto m.arkadieff@gmail.com). Nicht entfernen. */
+  verification: { google: "1OxBXtVPu9dJrRAuJU8AaXzFXjyiJpxA7pIfHgsiRlg" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
