@@ -21,7 +21,11 @@
   line-height: 1.25;
 }
 
+/* Luft über, zwischen und unter den Laptops (Daria, 20.12.2026: unten zu knapp) */
 .images {
+  display: grid;
+  gap: max(2rem, 4vw);
+  padding: max(3rem, 6vw) 0;
   background: var(--raised);
 }
 
