@@ -1,5 +1,7 @@
 export const site = {
   title: "Maria Arkadieff : React, UX/UI",
+  /** Öffentliche Adresse: Grundlage für kanonische Links, robots.txt und sitemap.xml */
+  url: "https://ui-design.arkadieff.art",
   description: "I translate human nature into concepts",
   /** Getrennt gespeichert: Die Adresse steht nirgends im Quelltext und entsteht erst beim Absenden. */
   mailbox: ["etik.com", "arkadieff"],

@@ -111,8 +111,11 @@ const fonts = [
   .join(" ");
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: site.title,
   description: site.description,
+  /** Jede Seite nennt ihre eigene Adresse als die gültige, auch wenn sie über vercel.app aufgerufen wird. */
+  alternates: { canonical: "./" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
