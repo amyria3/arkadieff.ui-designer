@@ -15,7 +15,7 @@ const dots = [
 /**
  * Überträgt die beiden Scroll-Bewegungen der Webflow-Seite:
  * Die Navigation erscheint beim Verlassen der Splash-Seite, der Punkt des aktuellen Abschnitts wird größer.
- * Auf Papier sind die Punkte schwarz, auf dunklem Grund cyan, am Seitenende hell.
+ * Auf Papier sind die Punkte schwarz, auf dunklem Grund und am Seitenende hell.
  */
 export function ScrollState({
   sections,

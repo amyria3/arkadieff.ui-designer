@@ -97,9 +97,10 @@
   --accent: var(--electric-blue);
   --button: var(--electric-blue);
   --on-button: var(--paper-light);
-  --button-hover: var(--electric-blue);
-  --on-button-hover: var(--paper-light);
-  --ring: var(--tropical-green);
+  /* Hover: Fläche in der Schriftfarbe, Schrift im Ton der Sektion, Rand im Blau des Buttons (Daria, 21.12.2026: kein Cyan auf der Startseite) */
+  --button-hover: var(--paper-light);
+  --on-button-hover: var(--black-iris);
+  --ring: var(--electric-blue);
   --line: var(--electric-blue);
   --headline: var(--font-bricolage);
   --copy: var(--font-montserrat);

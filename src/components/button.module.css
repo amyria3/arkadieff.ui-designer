@@ -18,10 +18,14 @@
   letter-spacing: 0.2rem;
   text-transform: uppercase;
   cursor: pointer;
+  /* Rahmen liegt schon unsichtbar bereit, damit er beim Hover einblendet statt aufzuspringen. */
+  outline: 0.2rem solid transparent;
+  outline-offset: -0.2rem;
   transition:
     background-color 0.4s,
     border-radius 0.4s,
-    color 0.4s;
+    color 0.4s,
+    outline-color 0.4s;
 }
 
 /* Unsichtbare Beschriftung in der Hover-Stärke: hält die Breite frei, damit der Button nicht wächst. */
@@ -38,7 +42,6 @@
   background: var(--button-hover);
   color: var(--on-button-hover);
   /* Rahmen innen: kein Abstand, und der Button bleibt exakt gleich groß. Auf hellem Grund verschmilzt er mit der Fläche. */
-  outline: 0.2rem solid var(--ring);
-  outline-offset: -0.2rem;
+  outline-color: var(--ring);
   font-weight: var(--hover-weight);
 }

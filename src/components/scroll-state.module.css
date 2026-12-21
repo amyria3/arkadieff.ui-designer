@@ -30,11 +30,12 @@
     stroke 0.3s;
 }
 
+/* Auf dunklem Grund in der Schriftfarbe (Daria, 21.12.2026: kein Cyan auf der Startseite) */
 .dots svg[data-on-dark] {
-  stroke: var(--tropical-green);
+  stroke: var(--paper-light);
 }
 
-/* Am Seitenende blendet das Cyan langsam in die Schriftfarbe über. */
+/* Am Seitenende bleiben sie in der Schriftfarbe. */
 .dots[data-end] svg {
   stroke: var(--paper-light);
   transition-duration: 0.25s, 1.2s;
